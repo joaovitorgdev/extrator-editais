@@ -1,0 +1,28 @@
+[project]
+name = "extrator-editais"
+version = "0.1.0"
+description = "API assíncrona que transforma PDF de edital em dados estruturados (FastAPI + fila Redis + Claude)"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.13",
+    "anthropic>=0.70",
+    "fastapi>=0.115",
+    "psycopg[binary]>=3.2",
+    "pyjwt>=2.9",
+    "pypdf>=5",
+    "python-multipart>=0.0.9",
+    "redis>=5",
+    "rq>=2",
+    "sqlalchemy>=2.0",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["testes"]

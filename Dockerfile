@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY alembic.ini .
+COPY servidor/ servidor/
+RUN useradd --create-home --uid 10001 app
+USER app
+
+EXPOSE 8000
+# a API aplica as migrações ao subir; o worker usa a mesma imagem com outro comando (docker-compose.yml)
+CMD ["sh", "-c", "alembic upgrade head && uvicorn servidor.app:app --host 0.0.0.0 --port 8000"]

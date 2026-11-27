@@ -1,0 +1,54 @@
+# API + worker + Redis + PostgreSQL:  docker compose up --build   ->  http://localhost:8000/docs
+# Precisa de ANTHROPIC_API_KEY e EXTRATOR_JWT_SEGREDO no ambiente ou num arquivo .env (fora do git).
+x-app: &app
+  build: .
+  environment:
+    EXTRATOR_DB_URL: postgresql+psycopg://extrator:${POSTGRES_PASSWORD:-extrator}@db:5432/extrator
+    EXTRATOR_REDIS_URL: redis://redis:6379/0
+    EXTRATOR_JWT_SEGREDO: ${EXTRATOR_JWT_SEGREDO:?defina EXTRATOR_JWT_SEGREDO}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: extrator
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-extrator}  # só para rodar localmente
+      POSTGRES_DB: extrator
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U extrator"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  api:
+    <<: *app
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/saude')"]
+      interval: 3s
+      retries: 30
+
+  worker:
+    <<: *app
+    command: ["rq", "worker", "editais", "--url", "redis://redis:6379/0"]
+    depends_on:
+      api:
+        condition: service_healthy  # espera as migrações
+
+volumes:
+  pgdata:
