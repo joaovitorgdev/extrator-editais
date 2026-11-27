@@ -60,7 +60,7 @@ curl -H "Authorization: Bearer $TOKEN" "localhost:8000/editais?cargo=analista&uf
 
 ## Modelo e custo
 
-O modelo vem de `EXTRATOR_MODELO`. O padrão é `claude-haiku-5-5` (US$ 0,10 por milhão de tokens de entrada, menos de US$ 0,01 por edital típico). Se a avaliação mostrar campos fracos, `claude-opus-5-5` (US$ 4 por milhão) recebe também o fallback automático em caso de recusa. Cada edital grava `tokens_entrada` e `tokens_saida`, então o custo por edital sai de uma consulta SQL.
+Quem roda escolhe o modelo e paga a própria chave da API: o modelo vem de `EXTRATOR_MODELO` (no `.env`). O padrão é `claude-haiku-5-5` (US$ 0,10 por milhão de tokens de entrada, menos de US$ 0,01 por edital típico). Se a avaliação mostrar campos fracos, `claude-opus-5-5` (US$ 4 por milhão) recebe também o fallback automático em caso de recusa. Cada edital grava `tokens_entrada` e `tokens_saida`, então o custo por edital sai de uma consulta SQL.
 
 ## Testes
 
