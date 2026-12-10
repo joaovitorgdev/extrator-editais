@@ -32,7 +32,7 @@ jobs:
       EXTRATOR_JWT_SEGREDO: segredo-descartavel-do-ci-0123456789
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
