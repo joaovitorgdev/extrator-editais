@@ -31,7 +31,7 @@ jobs:
       EXTRATOR_DB_URL: ${{ matrix.banco == 'postgres' && 'postgresql+psycopg://extrator:extrator@localhost:5432/extrator' || '' }}
       EXTRATOR_JWT_SEGREDO: segredo-descartavel-do-ci-0123456789
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -47,7 +47,7 @@ jobs:
     env:
       EXTRATOR_JWT_SEGREDO: segredo-descartavel-do-ci-0123456789
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: sobe API, worker, Redis e PostgreSQL
         run: |
           docker compose up -d --build --wait
