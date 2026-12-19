@@ -1,4 +1,8 @@
-# Extrator de editais
+<div align="center">
+
+<img src=".github/readme/cabecalho.svg" width="880" alt="Extrator de editais: PDF de concurso entra numa fila Redis/RQ, um worker extrai os dados com saída Pydantic e a busca sai do PostgreSQL." />
+
+</div>
 
 [![CI](https://github.com/joaovitorgdev/extrator-editais/actions/workflows/ci.yml/badge.svg)](https://github.com/joaovitorgdev/extrator-editais/actions/workflows/ci.yml)
 
